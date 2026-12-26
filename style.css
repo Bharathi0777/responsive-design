@@ -1,0 +1,105 @@
+:root{
+  --primary:#6c5ce7;
+  --secondary:#00b894;
+  --bg:#eef2ff;
+  --text:#1e293b;
+  --card:rgba(255,255,255,.65);
+  --shadow:0 8px 32px rgba(0,0,0,.12);
+  --font-sm:.875rem;
+  --font-md:1rem;
+  --font-lg:1.5rem;
+  --font-xl:2rem;
+  --space-sm:.75rem;
+  --space-md:1rem;
+  --space-lg:1.5rem;
+  --space-xl:2rem;
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:24px;
+}
+[data-theme="dark"]{
+  --bg:#0f172a;
+  --text:#f1f5f9;
+  --card:rgba(255,255,255,.08);
+  --shadow:0 8px 32px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,var(--bg),#dbeafe);
+  color:var(--text);
+  min-height:100vh;
+  padding:var(--space-md);
+  transition:.3s;
+}
+.glass{
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:var(--shadow);
+  border-radius:var(--radius-lg);
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:var(--space-md);
+  padding:var(--space-lg);
+  margin-bottom:var(--space-lg);
+}
+.header h1{font-size:var(--font-lg)}
+#themeBtn,.btn{
+  border:none;
+  cursor:pointer;
+  background:var(--primary);
+  color:#fff;
+  padding:var(--space-sm) var(--space-md);
+  border-radius:var(--radius-sm);
+  transition:.3s;
+}
+#themeBtn:hover,.btn:hover{
+  background:var(--secondary);
+  transform:translateY(-2px);
+}
+.dashboard{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--space-md);
+  width:100%;
+  max-width:1440px;
+  margin:auto;
+}
+.card{padding:var(--space-lg);transition:.3s}
+.card:hover{transform:translateY(-5px)}
+.card h2{margin-bottom:var(--space-sm);color:var(--primary)}
+.card p{font-size:var(--font-md);line-height:1.6}
+.number{font-size:var(--font-xl);font-weight:bold}
+.progress{
+  height:10px;
+  background:#cbd5e1;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:var(--space-sm);
+}
+.progress span{
+  display:block;
+  width:75%;
+  height:100%;
+  background:var(--secondary);
+}
+.btn{margin-top:var(--space-md)}
+@media(min-width:768px){
+  .dashboard{grid-template-columns:repeat(2,1fr)}
+  .wide{grid-column:span 2}
+  .header h1{font-size:var(--font-xl)}
+}
+@media(min-width:1024px){
+  body{padding:var(--space-xl)}
+  .dashboard{grid-template-columns:repeat(3,1fr)}
+  .wide{grid-column:span 3}
+}
+@media(min-width:1440px){
+  .dashboard{gap:var(--space-lg)}
+  .card{padding:var(--space-xl)}
+}
