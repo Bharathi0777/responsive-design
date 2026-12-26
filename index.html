@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header glass">
+  <h1>My Dashboard</h1>
+  <button id="themeBtn">🌙 Dark</button>
+</header>
+
+<main class="dashboard">
+  <section class="card glass">
+    <h2>Profile</h2>
+    <p>Bharathi K</p>
+    <p>Full Stack Web Development</p>
+  </section>
+
+  <section class="card glass">
+    <h2>Tasks</h2>
+    <p class="number">6</p>
+    <p>Pending Tasks</p>
+  </section>
+
+  <section class="card glass">
+    <h2>Progress</h2>
+    <p class="number">75%</p>
+    <div class="progress"><span></span></div>
+  </section>
+
+  <section class="card glass wide">
+    <h2>Recent Activity</h2>
+    <p>Completed HTML, CSS and JavaScript modules.</p>
+    <button class="btn">View Details</button>
+  </section>
+</main>
+
+<script>
+const btn=document.getElementById('themeBtn');
+btn.onclick=()=>{
+  const html=document.documentElement;
+  const dark=html.dataset.theme==='dark';
+  html.dataset.theme=dark?'light':'dark';
+  btn.textContent=dark?'🌙 Dark':'☀️ Light';
+};
+</script>
+</body>
+</html>
